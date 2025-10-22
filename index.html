@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Accident Data Analysis - Data Science Case Study</title>
+    <link rel="stylesheet" href="stylee.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">Road Accident Data Analysis</h1>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <div class="nav__buttons">
+                <button class="nav__btn nav__btn--active" data-tab="overview">Overview</button>
+                <button class="nav__btn" data-tab="dataset">Dataset Explorer</button>
+                <button class="nav__btn" data-tab="eda">EDA Insights</button>
+                <button class="nav__btn" data-tab="models">ML Models</button>
+                <button class="nav__btn" data-tab="predictions">Predictions</button>
+                <button class="nav__btn" data-tab="recommendations">Recommendations</button>
+                <button class="nav__btn" data-tab="conclusions">Conclusions</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <!-- Overview Tab -->
+            <section id="tab-overview" class="tab tab--active">
+                <div class="tab__header">
+                    <h2>Project Overview</h2>
+                    <p>This comprehensive data science project analyzes road accident patterns to identify key risk factors and predict accident severity using machine learning models.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card stat-card--primary">
+                        <div class="stat-card__icon">📊</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">500</h3>
+                            <p class="stat-card__label">Total Accidents Analyzed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--success">
+                        <div class="stat-card__icon">🤖</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">4</h3>
+                            <p class="stat-card__label">ML Models Trained</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--warning">
+                        <div class="stat-card__icon">🎯</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">67.2%</h3>
+                            <p class="stat-card__label">Best Model Accuracy</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--danger">
+                        <div class="stat-card__icon">⚠️</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">Weather &amp; Alcohol</h3>
+                            <p class="stat-card__label">Top Risk Factors</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-content">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Data Science Lifecycle (CRISP-DM)</h3>
+                            <div class="process-steps">
+                                <div class="step">Business Understanding</div>
+                                <div class="step">Data Understanding</div>
+                                <div class="step">Data Preparation</div>
+                                <div class="step">Modeling</div>
+                                <div class="step">Evaluation</div>
+                                <div class="step">Deployment</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Technology Stack</h3>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Scikit-learn</span>
+                                <span class="tech-tag">Pandas</span>
+                                <span class="tech-tag">NumPy</span>
+                                <span class="tech-tag">Matplotlib</span>
+                                <span class="tech-tag">Seaborn</span>
+                                <span class="tech-tag">Gradient Boosting</span>
+                                <span class="tech-tag">Random Forest</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dataset Explorer Tab -->
+            <section id="tab-dataset" class="tab">
+                <div class="tab__header">
+                    <h2>Dataset Explorer</h2>
+                    <p>Explore the structure and characteristics of our road accident dataset.</p>
+                </div>
+
+                <div class="dataset-stats">
+                    <div class="stat-item">
+                        <strong>500</strong> records
+                    </div>
+                    <div class="stat-item">
+                        <strong>16</strong> features
+                    </div>
+                    <div class="stat-item">
+                        <strong>0</strong> missing values
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3>Severity Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="severityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Dataset Features</h3>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <strong>Accident_ID</strong>
+                                <p>Unique identifier for each accident</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Date &amp; Time</strong>
+                                <p>When the accident occurred</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Weather</strong>
+                                <p>Weather conditions (Clear, Rainy, Foggy, Snowy)</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Road_Type</strong>
+                                <p>Type of road (Highway, City Road, Rural Road)</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Speed_Limit</strong>
+                                <p>Posted speed limit in km/h</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Alcohol_Involved</strong>
+                                <p>Whether alcohol was involved</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Sample Data Records</h3>
+                        <div class="table-container">
+                            <table class="data-table" id="sampleDataTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Weather</th>
+                                        <th>Road Type</th>
+                                        <th>Speed Limit</th>
+                                        <th>Alcohol</th>
+                                        <th>Severity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sampleDataBody">
+                                    <!-- Data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDA Insights Tab -->
+            <section id="tab-eda" class="tab">
+                <div class="tab__header">
+                    <h2>Exploratory Data Analysis</h2>
+                    <p>Key insights and patterns discovered through data analysis.</p>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h3>🌨️ Weather Impact</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="weatherChart"></canvas>
+                        </div>
+                        <div class="insight-text">
+                            <strong>Key Finding:</strong> Snowy conditions have 40% severe accident rate vs 8.4% for clear weather
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <h3>🍺 Alcohol Impact</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="alcoholChart"></canvas>
+                        </div>
+                        <div class="insight-text">
+                            <strong>Critical Alert:</strong> Alcohol involvement increases severe accidents by <span class="highlight-danger">6x</span> (48.3% vs 8.2%)
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <h3>🚗 Speed Analysis</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="speedChart"></canvas>
+                        </div>
+                        <div class="insight-text">
+                            <strong>Pattern:</strong> Higher speed limits correlate with increased accident severity
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <h3>🕐 Time Analysis</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                        <div class="insight-text">
+                            <strong>Peak Risk:</strong> Evening hours show highest severe accident proportion (14.8%)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ML Models Tab -->
+            <section id="tab-models" class="tab">
+                <div class="tab__header">
+                    <h2>Machine Learning Models</h2>
+                    <p>Comparison of different algorithms and their performance metrics.</p>
+                </div>
+
+                <div class="models-comparison">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Model Performance Comparison</h3>
+                            <div class="models-table-container">
+                                <table class="models-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Model</th>
+                                            <th>Accuracy</th>
+                                            <th>Precision</th>
+                                            <th>Recall</th>
+                                            <th>F1-Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="modelsTableBody">
+                                        <!-- Data will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="models-details">
+                    <div class="model-detail-card">
+                        <h3>🏆 Best Model: Gradient Boosting</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="confusionMatrixChart"></canvas>
+                        </div>
+                        <p class="model-description">The Gradient Boosting model achieved the highest accuracy at 67.2%, making it our champion for accident severity prediction.</p>
+                    </div>
+
+                    <div class="model-detail-card">
+                        <h3>📊 Feature Importance</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="featureImportanceChart"></canvas>
+                        </div>
+                        <p class="model-description">Weather and Speed Limit are the most influential factors in predicting accident severity.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Predictions Tab -->
+            <section id="tab-predictions" class="tab">
+                <div class="tab__header">
+                    <h2>Accident Severity Predictor</h2>
+                    <p>Input accident conditions to predict severity using our trained model.</p>
+                </div>
+
+                <div class="prediction-container">
+                    <div class="prediction-form-card">
+                        <form id="predictionForm" class="prediction-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Weather Condition</label>
+                                    <select class="form-control" name="weather" required>
+                                        <option value="">Select weather...</option>
+                                        <option value="Clear">Clear</option>
+                                        <option value="Rainy">Rainy</option>
+                                        <option value="Foggy">Foggy</option>
+                                        <option value="Snowy">Snowy</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Time of Day</label>
+                                    <select class="form-control" name="time" required>
+                                        <option value="">Select time...</option>
+                                        <option value="Morning">Morning (6-12)</option>
+                                        <option value="Afternoon">Afternoon (12-18)</option>
+                                        <option value="Evening">Evening (18-22)</option>
+                                        <option value="Night">Night (22-6)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Road Type</label>
+                                    <select class="form-control" name="roadType" required>
+                                        <option value="">Select road type...</option>
+                                        <option value="Highway">Highway</option>
+                                        <option value="City_Road">City Road</option>
+                                        <option value="Rural_Road">Rural Road</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Road Condition</label>
+                                    <select class="form-control" name="roadCondition" required>
+                                        <option value="">Select condition...</option>
+                                        <option value="Dry">Dry</option>
+                                        <option value="Wet">Wet</option>
+                                        <option value="Icy">Icy</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Light Condition</label>
+                                    <select class="form-control" name="lightCondition" required>
+                                        <option value="">Select lighting...</option>
+                                        <option value="Daylight">Daylight</option>
+                                        <option value="Dark">Dark</option>
+                                        <option value="Dawn_Dusk">Dawn/Dusk</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Vehicle Type</label>
+                                    <select class="form-control" name="vehicleType" required>
+                                        <option value="">Select vehicle...</option>
+                                        <option value="Car">Car</option>
+                                        <option value="Truck">Truck</option>
+                                        <option value="Motorcycle">Motorcycle</option>
+                                        <option value="Bus">Bus</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Speed Limit (km/h)</label>
+                                    <select class="form-control" name="speedLimit" required>
+                                        <option value="">Select speed limit...</option>
+                                        <option value="30">30 km/h</option>
+                                        <option value="40">40 km/h</option>
+                                        <option value="50">50 km/h</option>
+                                        <option value="60">60 km/h</option>
+                                        <option value="80">80 km/h</option>
+                                        <option value="100">100 km/h</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Driver Age</label>
+                                    <input type="number" class="form-control" name="driverAge" min="18" max="74" required placeholder="Enter age (18-74)">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Alcohol Involved</label>
+                                    <div class="radio-group">
+                                        <label class="radio-label">
+                                            <input type="radio" name="alcohol" value="Yes" required>
+                                            <span class="radio-text">Yes</span>
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="alcohol" value="No" required>
+                                            <span class="radio-text">No</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Number of Vehicles</label>
+                                    <input type="number" class="form-control" name="numVehicles" min="1" max="4" required placeholder="1-4 vehicles">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn--primary btn--lg btn--full-width predict-btn">
+                                🔮 PREDICT SEVERITY
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="prediction-result" id="predictionResult" style="display: none;">
+                        <div class="result-card">
+                            <div class="result-header">
+                                <h3>Prediction Result</h3>
+                            </div>
+                            <div class="result-content">
+                                <div class="severity-badge" id="severityBadge">
+                                    <!-- Severity result will be displayed here -->
+                                </div>
+                                <div class="confidence-score" id="confidenceScore">
+                                    <!-- Confidence score will be displayed here -->
+                                </div>
+                                <div class="risk-factors" id="riskFactors">
+                                    <!-- Risk factors will be displayed here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendations Tab -->
+            <section id="tab-recommendations" class="tab">
+                <div class="tab__header">
+                    <h2>Safety Recommendations</h2>
+                    <p>Evidence-based interventions to reduce accident severity and frequency.</p>
+                </div>
+
+                <div class="recommendations-grid">
+                    <div class="recommendation-card priority-1">
+                        <div class="recommendation-header">
+                            <span class="priority-badge">Priority 1</span>
+                            <div class="recommendation-icon">🌦️</div>
+                        </div>
+                        <h3>Weather-Responsive Traffic Management</h3>
+                        <p>Implement dynamic speed limits that adjust based on real-time weather conditions. Reduce speeds by 20-30% during fog and enforce maximum 40 km/h during snowfall.</p>
+                        <div class="impact-badge">Could prevent 20-30% of severe accidents</div>
+                    </div>
+
+                    <div class="recommendation-card priority-2">
+                        <div class="recommendation-header">
+                            <span class="priority-badge">Priority 2</span>
+                            <div class="recommendation-icon">🚫</div>
+                        </div>
+                        <h3>Aggressive Drunk Driving Prevention</h3>
+                        <p>Increase sobriety checkpoints during evening hours, implement breathalyzer interlocks for offenders, and launch public awareness campaigns.</p>
+                        <div class="impact-badge">30% reduction in drunk driving could prevent 10-15% of severe accidents</div>
+                    </div>
+
+                    <div class="recommendation-card priority-3">
+                        <div class="recommendation-header">
+                            <span class="priority-badge">Priority 3</span>
+                            <div class="recommendation-icon">⚡</div>
+                        </div>
+                        <h3>Speed Management in High-Risk Zones</h3>
+                        <p>Identify accident hotspots and reduce speed limits by 10-20 km/h. Deploy speed cameras with automated enforcement.</p>
+                        <div class="impact-badge">1% speed reduction = 4% reduction in fatal crashes</div>
+                    </div>
+
+                    <div class="recommendation-card priority-4">
+                        <div class="recommendation-header">
+                            <span class="priority-badge">Priority 4</span>
+                            <div class="recommendation-icon">💡</div>
+                        </div>
+                        <h3>Enhanced Nighttime Safety</h3>
+                        <p>Upgrade street lighting in accident-prone areas, install brighter LED lighting at intersections, and increase police presence during evening hours.</p>
+                        <div class="impact-badge">Could reduce severe accidents by 10-15% in targeted areas</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conclusions Tab -->
+            <section id="tab-conclusions" class="tab">
+                <div class="tab__header">
+                    <h2>Project Conclusions</h2>
+                    <p>Summary of findings and their implications for road safety policy.</p>
+                </div>
+
+                <div class="conclusions-content">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>🎯 Key Findings</h3>
+                            <ul class="findings-list">
+                                <li><strong>Weather Impact:</strong> Snowy conditions increase severe accident risk by 375% compared to clear weather</li>
+                                <li><strong>Alcohol Correlation:</strong> 6x higher severe accident rate when alcohol is involved (48.3% vs 8.2%)</li>
+                                <li><strong>Speed Factor:</strong> Clear correlation between speed limits and accident severity (52.9 to 80.6 km/h)</li>
+                                <li><strong>Temporal Patterns:</strong> Evening hours show consistently higher severe accident rates</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>🤖 Model Performance</h3>
+                            <p>Our Gradient Boosting model achieved <strong>67.2% accuracy</strong> in predicting accident severity, with weather conditions and speed limits being the most influential predictors. The model successfully identifies high-risk scenarios with reasonable confidence.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>💡 Real-World Impact Potential</h3>
+                            <p>Implementation of our recommendations could potentially reduce severe accidents by <strong>25-40%</strong> through:</p>
+                            <ul>
+                                <li>Weather-responsive traffic management systems</li>
+                                <li>Enhanced drunk driving prevention measures</li>
+                                <li>Targeted speed reduction in high-risk zones</li>
+                                <li>Improved nighttime safety infrastructure</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>🚀 Future Scope</h3>
+                            <ul class="future-scope-list">
+                                <li>Integration with real-time traffic and weather data</li>
+                                <li>Development of mobile app for risk assessment</li>
+                                <li>Advanced deep learning models for improved accuracy</li>
+                                <li>Incorporation of GPS and telematics data</li>
+                                <li>Expansion to include injury severity prediction</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4>Road Accident Data Analysis</h4>
+                    <p>CAT-2 Assignment - Data Science Case Study</p>
+                    <p>Submitted: October 22, 2025</p>
+                </div>
+                <div class="footer-tech">
+                    <p>Built with HTML, CSS, JavaScript &amp; Chart.js</p>
+                    <p>Machine Learning: Python, Scikit-learn</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
